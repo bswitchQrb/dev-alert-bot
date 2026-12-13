@@ -22,6 +22,10 @@ npx wrangler secret put RENDER_API_KEY
 npx wrangler secret put GITHUB_TOKEN   # 任意（public リポジトリの読み取りのみ）
 ```
 
+## デプロイ
+
+main にマージすると、GitHub Actions がテストのあとに `wrangler deploy` を実行します。リポジトリの Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` が必要です。
+
 ## 開発
 
 ```sh
