@@ -126,6 +126,23 @@ export function stalePullRequestsMessage(prs: StalePullRequest[], staleDays: num
   };
 }
 
+export function healthFailedMessage(url: string, reason: string): DiscordMessage {
+  return {
+    username: 'dev-alert-bot',
+    embeds: [
+      {
+        title: '🚨 API のヘルスチェックが失敗',
+        description: [
+          `${url}`,
+          `理由: ${reason}`,
+          'API が落ちているか、DB に届いていません。Supabase のプロジェクトが一時停止していないかも確かめてください。',
+        ].join('\n'),
+        color: COLOR_RED,
+      },
+    ],
+  };
+}
+
 export async function sendDiscord(webhookUrl: string, message: DiscordMessage): Promise<void> {
   const res = await fetch(webhookUrl, {
     method: 'POST',
