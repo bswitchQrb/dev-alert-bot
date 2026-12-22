@@ -17,8 +17,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # 型ファイル（worker-configuration.d.ts）は npm ci の postinstall で作られる
       - run: npm ci
-      - run: npx wrangler types --check
       - run: npm run typecheck
       - run: npm test
 

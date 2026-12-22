@@ -2,3 +2,6 @@ node_modules/
 .wrangler/
 .dev.vars*
 !.dev.vars.example
+
+# wrangler types が npm install のあと（postinstall）に作る。Dependabot の PR で古くならないよう、コミットしない
+worker-configuration.d.ts
